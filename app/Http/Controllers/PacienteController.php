@@ -33,4 +33,17 @@ class PacienteController extends Controller
         return redirect()->back(); // O Inertia atualiza a lista no Vue na hora!
     }
 
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'nome' => 'required|min:3',
+            'status' => 'required',
+        ]);
+
+        $paciente = Paciente::findOrFail($id);
+        $paciente->update($request->all());
+
+        return redirect()->back(); // O Inertia atualiza o Vue automaticamente
+    }
+
 }
